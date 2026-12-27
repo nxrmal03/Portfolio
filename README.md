@@ -1,43 +1,25 @@
-# Astro Starter Kit: Minimal
+# Nirmal Ayyappan V — portfolio
 
-```sh
-npm create astro@latest -- --template minimal
-```
+A single static page built with [Astro](https://docs.astro.build) and TypeScript. Plain CSS, no UI framework.
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## Commands
 
-## 🚀 Project Structure
+| Command | What it does |
+|---|---|
+| `npm install` | Install dependencies (Node 22.23.4 or later) |
+| `npm run dev` | Dev server at `localhost:4321` |
+| `npm run build` | Production build into `dist/` |
+| `npm run check` | Type and template checks |
+| `npm test` | Build, then the Playwright tests: words, links, ten widths, keyboard, axe, contrast |
 
-Inside of your Astro project, you'll see the following folders and files:
+Tests need a browser once: `npx playwright install chromium`, or set `PLAYWRIGHT_CHROMIUM` to an installed one.
 
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
-```
+## Layout
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+- `src/content/site.ts`: all copy, and which source line supports each mark. The build fails if a mark has no source.
+- `src/components/`: scenes, plates and the mark.
+- `src/styles/`: design tokens and base styles.
+- `src/scripts/threads.ts`: draws the connecting lines. The page reads fully without it.
+- `docs/`: design, motion, plan, reference analysis and progress.
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
-
-Any static assets, like images, can be placed in the `public/` directory.
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+Mona Sans is self-hosted under the SIL Open Font License (`public/fonts/OFL.txt`).

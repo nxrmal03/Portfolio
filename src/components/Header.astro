@@ -1,0 +1,107 @@
+---
+import { identity, nav } from '../content/site';
+---
+
+<header class="header">
+	<a class="name" href="/">{identity.name}</a>
+	<nav class="wide" aria-label="Main">
+		{nav.map((item) => <a href={item.href}>{item.label}</a>)}
+	</nav>
+	<button class="menu-button" popovertarget="menu">Menu</button>
+	<nav id="menu" class="menu" popover aria-label="Main menu">
+		<button class="close" popovertarget="menu" popovertargetaction="hide">Close</button>
+		{nav.map((item) => <a href={item.href}>{item.label}</a>)}
+	</nav>
+</header>
+
+<script>
+	// A popover stays open over a same-page link target, so close it on follow.
+	const menu = document.getElementById('menu');
+	menu?.addEventListener('click', (event) => {
+		if (event.target instanceof HTMLAnchorElement) menu.hidePopover();
+	});
+</script>
+
+<style>
+	.header {
+		--focus: var(--sand);
+		position: absolute;
+		top: env(safe-area-inset-top, 0px);
+		left: 50%;
+		translate: -50% 0;
+		z-index: var(--z-header);
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		gap: var(--s3);
+		width: 100%;
+		max-width: calc(var(--measure) + 2 * var(--margin));
+		padding: clamp(10px, 1.6vw, 28px) var(--margin);
+		color: var(--off);
+		font-size: var(--t-meta);
+	}
+	a,
+	button {
+		display: inline-flex;
+		align-items: center;
+		min-height: 44px;
+		text-decoration: none;
+	}
+	a:hover {
+		text-decoration: underline var(--line);
+	}
+	.name {
+		font-weight: 600;
+	}
+	.wide {
+		display: flex;
+		gap: clamp(20px, 2.5vw, 36px);
+	}
+	button {
+		background: none;
+		border: 0;
+		color: inherit;
+		font: inherit;
+		cursor: pointer;
+	}
+	.menu-button {
+		display: none;
+	}
+	.menu {
+		--focus: var(--ink);
+		position: fixed;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		border: 0;
+		padding: env(safe-area-inset-top, 0px) var(--margin) var(--s4);
+		background: var(--orange);
+		color: var(--ink);
+		z-index: var(--z-menu);
+		overflow: auto;
+	}
+	.menu:popover-open {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+	}
+	.menu a {
+		font-size: 2.5rem;
+		font-weight: 300;
+		letter-spacing: var(--tight);
+		min-height: 64px;
+	}
+	.close {
+		align-self: flex-end;
+		margin-top: 10px;
+		margin-bottom: var(--s5);
+	}
+	@media (max-width: 767px) {
+		.wide {
+			display: none;
+		}
+		.menu-button {
+			display: inline-flex;
+		}
+	}
+</style>

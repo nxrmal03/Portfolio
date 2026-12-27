@@ -1,0 +1,173 @@
+---
+import { findLine, otherSkills, skills, splitAt } from '../../content/site';
+
+const selected = 'FastAPI';
+const rows = skills.map((skill, i) => ({
+	...skill,
+	key: `skill-${i}`,
+	// Group the quoted lines under their source.
+	groups: [...new Set(skill.evidence.map((ev) => findLine(ev.line).source))].map((source) => ({
+		source,
+		quotes: skill.evidence
+			.filter((ev) => findLine(ev.line).source === source)
+			.map((ev) => ({ ...ev, parts: splitAt(findLine(ev.line).line.text, ev.term) })),
+	})),
+}));
+// Selection works without script: a radio group, with one rule per skill.
+const css = rows
+	.map((r) => `.index:has(#${r.key}:checked) [data-for="${r.key}"]{display:block}`)
+	.join('');
+---
+
+<section class="scene index" id="index" aria-labelledby="index-title" data-threads="index">
+	<style is:inline set:html={css}></style>
+	<div class="grid">
+		<h2 class="sr-only" id="index-title">Stack</h2>
+		<fieldset>
+			<legend class="sr-only">Choose a skill to see where it was used</legend>
+			{
+				rows.map((r) => (
+					<label for={r.key}>
+						<input type="radio" name="skill" id={r.key} checked={r.name === selected} />
+						<span>{r.name}</span>
+					</label>
+				))
+			}
+		</fieldset>
+		<div class="evidence" aria-live="polite">
+			{
+				rows.map((r) => (
+					<div class="panel" data-for={r.key}>
+						{r.groups.map(({ source, quotes }) => (
+							<div class="source">
+								<h3>
+									<a href={`#${source.id}`} data-source>
+										{source.title}
+									</a>
+								</h3>
+								{quotes.map(({ parts }) => (
+									<p>
+										{parts[0]}
+										<span class="mk">{parts[1]}</span>
+										{parts[2]}
+									</p>
+								))}
+							</div>
+						))}
+					</div>
+				))
+			}
+		</div>
+		<p class="also meta">Also in the stack: {otherSkills.join(', ')}</p>
+	</div>
+	<svg class="threads" aria-hidden="true"></svg>
+</section>
+
+<style>
+	.index {
+		display: flex;
+		min-height: max(100svh, 800px);
+		padding-block: clamp(96px, 11.5svh, 150px) var(--s5);
+	}
+	.grid {
+		grid-template-rows: 1fr auto;
+	}
+	fieldset {
+		grid-column: 1 / 8;
+		grid-row: 1 / span 2;
+		border: 0;
+		min-width: 0;
+		padding-left: 2px;
+	}
+	label {
+		display: block;
+		width: fit-content;
+		max-width: 100%;
+		min-height: 44px;
+		color: #c3cbda;
+		font-size: var(--t-entry);
+		font-weight: 300;
+		letter-spacing: -0.035em;
+		line-height: 1.24;
+		cursor: pointer;
+	}
+	label:hover {
+		color: var(--off);
+	}
+	input {
+		position: absolute;
+		opacity: 0;
+		pointer-events: none;
+	}
+	label span {
+		display: inline-block;
+		padding: 0 0.16em 0.06em;
+		margin-left: -0.04em;
+	}
+	input:checked + span {
+		background: var(--orange);
+		color: var(--ink);
+		font-weight: 750;
+	}
+	input:checked + span {
+		margin-top: var(--s1);
+	}
+	input:focus-visible + span {
+		outline: 3px solid var(--sand);
+		outline-offset: 2px;
+	}
+	.evidence {
+		grid-column: 9 / -1;
+		grid-row: 1;
+		padding-top: var(--s5);
+	}
+	.panel {
+		display: none;
+	}
+	.source + .source {
+		margin-top: var(--s6);
+	}
+	h3 {
+		font-size: var(--t-source);
+		letter-spacing: var(--tight);
+		margin-bottom: var(--s2);
+	}
+	h3 a {
+		display: inline-block;
+		min-height: 44px;
+		text-decoration: none;
+	}
+	h3 a:hover {
+		text-decoration: underline var(--line);
+	}
+	.source p {
+		font-size: clamp(1.0625rem, 1.4vw, 1.25rem);
+	}
+	.source p + p {
+		margin-top: var(--s2);
+	}
+	.also {
+		--muted: #e3e8f0;
+		grid-column: 9 / -1;
+		grid-row: 2;
+		align-self: end;
+		margin-top: var(--s4);
+	}
+	@media (max-width: 1023px) {
+		fieldset,
+		.evidence,
+		.also {
+			grid-column: 1 / -1;
+			grid-row: auto;
+		}
+		.grid {
+			grid-template-rows: none;
+		}
+		.source + .source {
+			margin-top: var(--s4);
+		}
+		label {
+			line-height: 1.4;
+		}
+	}
+</style>

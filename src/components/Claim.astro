@@ -1,0 +1,11 @@
+---
+import { claims, findLine, type ClaimId } from '../content/site';
+
+interface Props {
+	id: ClaimId;
+}
+const claim = claims[Astro.props.id];
+const { source } = findLine(claim.lines[0]!);
+---
+
+<a class="mk" href={`#${claim.lines[0]}`} data-claim={Astro.props.id} title={`Source: ${source.title}`}>{claim.words}</a>

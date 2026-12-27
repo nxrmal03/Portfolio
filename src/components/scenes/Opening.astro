@@ -1,0 +1,79 @@
+---
+import Rich from '../Rich.astro';
+import { identity, intro } from '../../content/site';
+---
+
+<section class="scene night opening" aria-labelledby="hello" data-threads="opening">
+	<div class="grid">
+		<h1 id="hello">
+			<span class="greeting">{identity.greeting}</span>
+			<span class="fit"><span>{identity.firstName}</span></span>
+		</h1>
+		<p class="intro" data-thread-text><Rich parts={intro} /></p>
+		<div class="note meta">
+			<p>{identity.badge}</p>
+			<p>Marked lines are sourced.<br />Follow one to the work behind it.</p>
+		</div>
+	</div>
+	<svg class="threads" aria-hidden="true"></svg>
+</section>
+
+<style>
+	.opening {
+		display: flex;
+		min-height: max(100svh, 620px);
+		padding-block: clamp(96px, 11.5svh, 160px) var(--s7);
+	}
+	h1 {
+		display: contents;
+	}
+	.greeting {
+		grid-column: 1 / -1;
+		grid-row: 1;
+		padding-left: 4px;
+		font-size: clamp(1.875rem, 3.05vw, 2.75rem);
+		line-height: 1.2;
+	}
+	/* The name fills the content width: 3.22 is its advance width in ems. */
+	.fit {
+		grid-column: 1 / -1;
+		grid-row: 2;
+		container-type: inline-size;
+		margin-block: var(--s2) var(--s4);
+	}
+	.fit > span {
+		display: block;
+		font-size: calc(100cqi / var(--ems, 3.11));
+		font-weight: 750;
+		letter-spacing: var(--tight);
+		line-height: 1;
+		white-space: nowrap;
+		margin-left: -0.012em;
+	}
+	.intro {
+		grid-column: 5 / -1;
+		grid-row: 3;
+		max-width: 830px;
+		font-size: var(--t-intro);
+		font-weight: 350;
+		text-wrap: balance;
+	}
+	.note {
+		grid-column: 1 / 4;
+		grid-row: 3;
+		padding: 4px 0 0 4px;
+	}
+	.note p + p {
+		margin-top: var(--s2);
+	}
+	@media (max-width: 1023px) {
+		.intro {
+			grid-column: 1 / -1;
+		}
+		.note {
+			grid-column: 1 / -1;
+			grid-row: 4;
+			margin-top: var(--s5);
+		}
+	}
+</style>

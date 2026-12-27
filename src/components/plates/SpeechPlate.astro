@@ -1,0 +1,29 @@
+---
+// A waveform that resolves into timed keyframe marks. Signs are deliberately not drawn.
+const COUNT = 96;
+const HEAD = 56;
+const bars = Array.from({ length: COUNT }, (_, i) => {
+	const wave = Math.abs(Math.sin(i * 0.47) * Math.sin(i * 0.13 + 1)) * 150 + 14;
+	const keyframe = i < HEAD && i % 7 === 3;
+	return { x: i * 12 + 4, h: i >= HEAD ? wave : keyframe ? 120 : 6, keyframe };
+});
+---
+
+<figure>
+	<svg viewBox="0 0 1152 220" role="img" aria-label="A sound waveform turning into timed keyframe marks behind a playhead.">
+		{
+			bars.map((bar) => (
+				<rect x={bar.x} y={110 - bar.h / 2} width="4" height={bar.h} fill={bar.keyframe ? '#F19759' : '#CFD6E2'} />
+			))
+		}
+		<rect x={HEAD * 12} y="0" width="2" height="220" fill="#F6D9A8"></rect>
+	</svg>
+	<figcaption class="caption">Drawn for this page</figcaption>
+</figure>
+
+<style>
+	svg {
+		width: 100%;
+		height: auto;
+	}
+</style>

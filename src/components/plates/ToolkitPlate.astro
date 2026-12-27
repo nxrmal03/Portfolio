@@ -1,0 +1,49 @@
+---
+// One control at large scale, with the three tokens that shape it.
+const tokens = [
+	{ name: 'Spacing', value: '24px / 40px' },
+	{ name: 'Size', value: '40px' },
+	{ name: 'Colour', value: '#0B63A4' },
+];
+---
+
+<figure>
+	<div class="stage" role="img" aria-label="One button drawn large, built from a spacing, a size and a colour token.">
+		<span class="control">Button</span>
+	</div>
+	<dl>
+		{
+			tokens.map((token) => (
+				<div>
+					<dt>{token.name}</dt>
+					<dd>{token.value}</dd>
+				</div>
+			))
+		}
+	</dl>
+	<figcaption class="caption">Drawn for this page</figcaption>
+</figure>
+
+<style>
+	.stage {
+		padding-block: var(--s4);
+	}
+	.control {
+		display: inline-block;
+		padding: 24px 40px;
+		background: var(--cobalt);
+		color: var(--off);
+		font-size: clamp(2.5rem, 6vw, 5rem);
+		font-weight: 600;
+		line-height: 1.1;
+	}
+	dl {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--s3) var(--s5);
+		font-size: 1rem;
+	}
+	dt {
+		color: var(--muted);
+	}
+</style>

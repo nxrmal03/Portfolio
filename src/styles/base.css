@@ -1,0 +1,232 @@
+@font-face {
+	font-family: 'Mona Sans';
+	src: url('/fonts/mona-sans-latin.woff2') format('woff2');
+	font-weight: 200 900;
+	font-display: swap;
+	unicode-range: U+0020-007E, U+00A0, U+00A9, U+00B7, U+2013-2014, U+2018-2019, U+201C-201D, U+2026;
+}
+@font-face {
+	font-family: 'Mona Sans';
+	src: url('/fonts/mona-sans-rupee.woff2') format('woff2');
+	font-weight: 200 900;
+	font-display: swap;
+	unicode-range: U+20B9;
+}
+@font-face {
+	font-family: 'Mona Fallback';
+	src: local('Arial'), local('Liberation Sans'), local('Helvetica');
+	size-adjust: 106%;
+}
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+	margin: 0;
+	padding: 0;
+}
+html {
+	-webkit-text-size-adjust: 100%;
+	text-size-adjust: 100%;
+}
+@media (prefers-reduced-motion: no-preference) {
+	html {
+		scroll-behavior: smooth;
+	}
+}
+body {
+	background: var(--ink);
+	color: var(--off);
+	font-family: var(--font);
+	font-size: var(--t-body);
+	line-height: 1.55;
+	text-rendering: optimizeLegibility;
+}
+h1,
+h2,
+h3 {
+	font-weight: 300;
+	line-height: 1;
+}
+ul {
+	list-style: none;
+}
+p,
+li {
+	text-wrap: pretty;
+}
+a {
+	color: inherit;
+	text-underline-offset: 0.28em;
+}
+:focus-visible {
+	outline: 3px solid var(--focus, var(--sand));
+	outline-offset: 4px;
+}
+svg {
+	display: block;
+}
+[id] {
+	scroll-margin-top: var(--s5);
+}
+
+.sr-only {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+.skip {
+	position: absolute;
+	left: var(--margin);
+	top: -10rem;
+	z-index: var(--z-menu);
+	padding: 0.75rem 1rem;
+	background: var(--sand);
+	color: var(--ink);
+}
+.skip:focus {
+	top: var(--s1);
+}
+
+/* Fields. Each sets a solid colour that passes contrast on its own. */
+.scene {
+	--text: var(--off);
+	--muted: #cfd6e2;
+	--thread: var(--orange);
+	--mark-text: var(--sand);
+	--focus: var(--sand);
+	position: relative;
+	isolation: isolate;
+	color: var(--text);
+}
+.scene::before {
+	content: '';
+	position: absolute;
+	inset: 0;
+	z-index: var(--z-field);
+	background: url('/grain.png');
+	opacity: 0.6;
+	pointer-events: none;
+}
+.night {
+	background:
+		radial-gradient(66% 40% at 30.5% 110%, #7fb0d3 0, #2c80bc 26%, rgb(11 99 164 / 0.75) 52%, transparent 100%),
+		linear-gradient(#0a0c12, #0b1b39 38%, #0b2b5c 72%, #0b4076);
+	background-color: var(--midnight);
+}
+.day {
+	--text: var(--ink);
+	--muted: #4b505c;
+	--thread: var(--cobalt);
+	--mark-text: inherit;
+	--focus: var(--cobalt);
+	background: linear-gradient(#f4f1ee, #e6e0dd);
+	background-color: var(--paper);
+}
+.ember {
+	--muted: #ddd3ce;
+	background: radial-gradient(
+			50% 70% at 86% 60%,
+			#f6b070 0,
+			#f19759 16%,
+			#b3541e 42%,
+			#4a2419 68%,
+			transparent 100%
+		)
+		var(--ink);
+}
+.calc {
+	background: linear-gradient(#0a0c12, #0b1b39 60%, #0b2b5c);
+	background-color: var(--midnight);
+}
+.speech {
+	background: radial-gradient(40% 45% at 62% 80%, rgb(11 99 164 / 0.85) 0, rgb(11 43 92 / 0.6) 50%, transparent 100%)
+		var(--ink);
+}
+.index {
+	background:
+		radial-gradient(60% 60% at 8% 96%, #0b63a4 0, #0b2b5c 45%, transparent 100%),
+		#0d1018;
+}
+.dawn {
+	--text: var(--ink);
+	--muted: var(--ink);
+	--thread: var(--cobalt);
+	--focus: var(--ink);
+	background: radial-gradient(115% 120% at 8% 84%, #f4ebdd 0, #f6d9a8 20%, #f19759 58%, #d9702c 100%);
+	background-color: var(--orange);
+}
+
+/* 12 columns. Content stops growing; fields stay full-bleed. */
+.grid {
+	position: relative;
+	z-index: var(--z-content);
+	display: grid;
+	grid-template-columns: repeat(12, minmax(0, 1fr));
+	column-gap: var(--gap);
+	align-content: start;
+	width: 100%;
+	max-width: calc(var(--measure) + 2 * var(--margin));
+	margin-inline: auto;
+	padding-inline: var(--margin);
+}
+.grid > * {
+	grid-column: 1 / -1;
+}
+
+.meta {
+	color: var(--muted);
+	font-size: var(--t-meta);
+	line-height: 1.6;
+}
+
+/* The mark: this statement has a source on this site. */
+.mk {
+	color: var(--mark-text);
+	text-decoration: underline var(--underline) var(--orange);
+	text-underline-offset: 0.28em;
+	text-decoration-skip-ink: none;
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}
+a.mk:hover {
+	text-decoration-thickness: 4px;
+}
+
+.lines > li + li {
+	margin-top: var(--s2);
+}
+
+/* Text links are the only buttons. */
+.action {
+	display: inline-flex;
+	align-items: center;
+	min-height: 44px;
+	text-decoration: underline var(--line) currentColor;
+}
+.action:hover {
+	text-decoration-thickness: 3px;
+}
+
+/* Threads, drawn by scripts/threads.ts. */
+.threads {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	z-index: var(--z-thread);
+	overflow: hidden;
+	pointer-events: none;
+	fill: none;
+	stroke: var(--thread);
+	stroke-width: var(--line);
+}
+
+.caption {
+	color: var(--muted);
+	font-size: 0.875rem;
+	margin-top: var(--s2);
+}
