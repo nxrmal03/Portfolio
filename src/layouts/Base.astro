@@ -40,6 +40,26 @@ const person = {
 		<meta property="og:image:height" content="630" />
 		<meta property="og:image:alt" content={`Hey, I'm Nirmal. ${identity.badge}`} />
 		<meta name="twitter:card" content="summary_large_image" />
+		<script is:inline>
+			// Before first paint: set up the first screen for motion. Undone after 3s if no script follows.
+			(() => {
+				const root = document.documentElement;
+				const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+				if (still) return;
+				const fresh =
+					!location.hash && performance.getEntriesByType('navigation')[0]?.type === 'navigate';
+				let seen = false;
+				try {
+					seen = sessionStorage.getItem('intro') === 'seen';
+				} catch {}
+				if (matchMedia('(min-width: 1024px) and (min-height: 560px)').matches) {
+					root.classList.add('opens');
+					if (fresh) root.classList.add('veiled');
+				}
+				if (fresh && !seen) root.classList.add('intro');
+				window.motionFailsafe = setTimeout(() => root.classList.remove('intro', 'opens', 'veiled'), 3000);
+			})();
+		</script>
 		<script type="application/ld+json" is:inline set:html={JSON.stringify(person)} />
 	</head>
 	<body>

@@ -23,6 +23,7 @@ const long = display.bold.length > 8;
 ---
 
 <article class:list={['scene', 'project', field, `project-${id}`]} id={id} aria-labelledby={`${id}-title`} data-threads={id}>
+	{id === 'loandoc' && <i class="glow" aria-hidden="true" />}
 	<div class="grid">
 		<p class="rail" data-rail><Claim id={project.claim} /></p>
 		<h3 class:list={['title', { long }]} id={`${id}-title`}>
@@ -102,7 +103,7 @@ const long = display.bold.length > 8;
 	.project-loandoc .plate {
 		grid-column: 8 / -1;
 		grid-row: 2 / span 2;
-		margin: var(--s7) calc(-1 * var(--bleed)) calc(-1 * var(--s7)) var(--s5);
+		margin: var(--s5) calc(-1 * var(--bleed)) calc(-1 * var(--s7)) var(--s5);
 	}
 	.project-loandoc .facts {
 		grid-column: 4 / 8;
@@ -174,8 +175,8 @@ const long = display.bold.length > 8;
 			margin: var(--s7) calc(-1 * var(--bleed)) calc(-1 * var(--s7)) 0;
 		}
 		/* The ember light rises from behind the page, clear of the text. */
-		.project.project-loandoc {
-			background: var(--ink);
+		.project-loandoc > .glow {
+			display: none;
 		}
 		.project-loandoc .plate::before {
 			content: '';

@@ -46,6 +46,15 @@
 	--underline: 2px;
 	--line: 1.5px;
 
+	/* Motion. Scripts read these, so CSS and GSAP share one set. */
+	--t-micro: 180ms;
+	--t-mark: 420ms;
+	--t-light: 1200ms;
+	--t-trace: 700ms;
+	--t-major: 900ms;
+	--stagger: 70ms;
+	--e-micro: cubic-bezier(0.2, 0, 0, 1);
+
 	--z-field: 0;
 	--z-thread: 1;
 	--z-content: 2;

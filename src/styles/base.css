@@ -116,10 +116,11 @@ svg {
 	pointer-events: none;
 }
 .night {
-	background:
-		radial-gradient(66% 40% at 30.5% 110%, var(--glow-sky) 0, var(--glow-blue) 26%, rgb(11 99 164 / 0.75) 52%, transparent 100%),
-		linear-gradient(var(--night-top), var(--night-mid) 38%, var(--midnight) 72%, var(--night-low));
+	background: linear-gradient(var(--night-top), var(--night-mid) 38%, var(--midnight) 72%, var(--night-low));
 	background-color: var(--midnight);
+}
+.night > .glow {
+	background: radial-gradient(66% 40% at 30.5% 110%, var(--glow-sky) 0, var(--glow-blue) 26%, rgb(11 99 164 / 0.75) 52%, transparent 100%);
 }
 .day {
 	--text: var(--ink);
@@ -132,6 +133,9 @@ svg {
 }
 .ember {
 	--muted: #ddd3ce;
+	background: var(--ink);
+}
+.ember > .glow {
 	background: radial-gradient(
 			50% 70% at 86% 60%,
 			var(--ember-glow) 0,
@@ -139,8 +143,7 @@ svg {
 			var(--ember) 42%,
 			var(--ember-deep) 68%,
 			transparent 100%
-		)
-		var(--ink);
+		);
 }
 .calc {
 	background: linear-gradient(var(--night-top), var(--night-mid) 60%, var(--midnight));
@@ -161,6 +164,14 @@ svg {
 	--focus: var(--ink);
 	background: radial-gradient(115% 120% at 8% 84%, var(--dawn-cream) 0, var(--sand) 20%, var(--orange) 58%, var(--dawn-deep) 100%);
 	background-color: var(--orange);
+}
+
+/* The light of a scene: its own layer, under the grain, so motion can raise it. */
+.glow {
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	pointer-events: none;
 }
 
 /* 12 columns. Content stops growing; fields stay full-bleed. */
@@ -205,6 +216,70 @@ a.mk:hover {
 
 .lines > li + li {
 	margin-top: var(--s2);
+}
+
+/* Set by scripts only, while a mark is being drawn. */
+a.mk,
+.mk {
+	transition: color var(--t-mark) var(--e-micro);
+}
+.mk.mk-pending {
+	color: var(--text);
+	text-decoration-color: transparent;
+}
+.mk-bar {
+	position: absolute;
+	z-index: var(--z-content);
+	height: var(--underline);
+	background: var(--orange);
+	transform-origin: left;
+	pointer-events: none;
+}
+
+/*
+ * The first screen before the motion script runs. Only spacing, underlines and
+ * light differ; every word is there. The head script removes these classes
+ * again if the motion script never arrives.
+ */
+.intro .opening .fit > span {
+	letter-spacing: -0.057em;
+}
+.intro .opening a.mk {
+	color: var(--text);
+	text-decoration-color: transparent;
+}
+.intro .opening > .glow,
+.intro .opening > .threads {
+	opacity: 0;
+}
+/* One screen tall, so the daylight is fully open after exactly 0.6 of a screen. */
+.opens .scene.opening {
+	padding-bottom: var(--s5);
+}
+/* The daylight of the next scene starts 0.6 of a screen below, inside the opening. */
+.opens .project-toolkit {
+	z-index: var(--z-content);
+	margin-top: calc(60svh - max(100svh, 620px));
+}
+.opens #projects,
+.opens .project-toolkit {
+	scroll-margin-top: 0;
+}
+.veiled .project-toolkit {
+	clip-path: inset(50%);
+}
+/* The travelling copy of the first mark. */
+.traveller {
+	position: fixed;
+	left: 0;
+	top: 0;
+	z-index: var(--z-header);
+	white-space: nowrap;
+	transform-origin: 0 0;
+	text-decoration: underline var(--underline) var(--orange);
+	text-underline-offset: 0.28em;
+	text-decoration-skip-ink: none;
+	pointer-events: none;
 }
 
 /* Text links are the only buttons. */

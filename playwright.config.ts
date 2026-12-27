@@ -5,6 +5,8 @@ export default defineConfig({
 	use: {
 		baseURL: 'http://localhost:4321',
 		// Set PLAYWRIGHT_CHROMIUM to use an already installed browser.
+		// Page checks read the finished page. tests/motion.spec.ts turns motion on.
+		contextOptions: { reducedMotion: 'reduce' },
 		launchOptions: { executablePath: process.env.PLAYWRIGHT_CHROMIUM || undefined },
 	},
 	webServer: {

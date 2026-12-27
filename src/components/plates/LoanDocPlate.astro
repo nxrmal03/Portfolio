@@ -14,6 +14,7 @@ const rows = [96, 92, 98, 67, 0, 94, 98, 90, 96, 47, 0, 98, 93, 96, 85, 96, 92, 
 				),
 			)
 		}
+		<span class="probe" aria-hidden="true"></span>
 	</div>
 	<figcaption>Drawn for this page</figcaption>
 </figure>
@@ -28,6 +29,7 @@ const rows = [96, 92, 98, 67, 0, 94, 98, 90, 96, 47, 0, 98, 93, 96, 85, 96, 92, 
 		flex-direction: column;
 	}
 	.page {
+		position: relative;
 		flex: 1;
 		padding: var(--s5) clamp(20px, 6vw, 88px) var(--s4) var(--s5);
 	}
@@ -41,7 +43,27 @@ const rows = [96, 92, 98, 67, 0, 94, 98, 90, 96, 47, 0, 98, 93, 96, 85, 96, 92, 
 	i.hit {
 		height: 21px;
 		margin: -6.5px 0 13.5px;
+		position: relative;
+	}
+	/* --found runs from 0 to 1 while the passage is being marked. */
+	i.hit::after {
+		content: '';
+		position: absolute;
+		inset: 0;
 		background: var(--orange);
+		transform: scaleX(var(--found, 1));
+		transform-origin: left;
+	}
+	/* The search passing over candidate passages. Unseen at rest. */
+	.probe {
+		position: absolute;
+		left: 0;
+		top: 0;
+		width: var(--s5);
+		height: var(--line);
+		margin: 0;
+		background: var(--ink);
+		opacity: 0;
 	}
 	br {
 		display: block;

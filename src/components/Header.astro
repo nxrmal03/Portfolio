@@ -40,6 +40,20 @@ import { identity, nav } from '../content/site';
 		color: var(--off);
 		font-size: var(--t-meta);
 	}
+	/* Fixed and field-aware once motion/header.ts has run; scrolls away without it. */
+	:global(.header-fixed) .header {
+		position: fixed;
+		transition:
+			transform var(--t-micro) var(--e-micro),
+			color var(--t-micro) var(--e-micro);
+	}
+	:global(.header-fixed) .header:global(.on-light) {
+		--focus: var(--cobalt);
+		color: var(--ink);
+	}
+	:global(.header-fixed) .header:global(.away):not(:focus-within) {
+		transform: translateY(calc(-100% - 8px));
+	}
 	a,
 	button {
 		display: inline-flex;

@@ -3,7 +3,12 @@
 Updated 27 December 2026.
 
 ## Now
-M1 (Foundation) is built on `claude/project-thread-ise79a`, in a draft pull request into `redesign`. Waiting for design and code review, then M2.
+M1 is merged into `redesign`. M2 (motion base, fixed header, Opening, the open into daylight, LoanDoc AI, following a mark) is in a draft pull request into `redesign`, waiting for design review, then Nirmal's review of the preview. `main` is untouched.
+
+### M2 lab results
+- 41 Playwright tests pass in headless Chromium. CLS 0.0000 at 1440 and 390.
+- Script: 51 KB gzipped (budget 70 KB).
+- Frame times at 4x CPU slowdown, headless with no GPU: 95th percentile 16.8 ms in every run; one 117 ms (1440) and 167 ms (390) frame during load. Scroll and LoanDoc AI had no frame over 17 ms. Not measured on a real device.
 
 ### M1 as built
 - Astro 7, content in `src/content/site.ts`, tokens and Mona Sans (24 KB), all scenes static.

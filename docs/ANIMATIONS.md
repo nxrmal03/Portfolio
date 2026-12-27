@@ -104,6 +104,16 @@ No snapping. The reference settles to the nearest beat after 90 ms; these scenes
 - Pause plates when off screen, and keep `will-change` on the active glow only.
 - If the script fails, the page equals the reduced-motion version without interaction.
 
+## 9. As built in milestone 2
+
+- Desktop means 1024px wide and 560px tall or more. Narrower screens have a hard edge between the night and the daylight, and the mark is already drawn in the rail.
+- While the daylight opens, only the travelling words show in the window. The rest of the Toolkit scene fades in over the last third, so the words never cross it.
+- LoanDoc AI starts when its highlighted passage reaches the lower part of the screen, not when the scene passes 60%, so the search is never played off screen. Stacked layouts play the lines and the page separately.
+- It stays finished on a hash link, a reload, Back, or a fast scroll.
+- The header hides whenever it would sit on text or across a field edge, in either scroll direction.
+- Rail claim changes between project scenes are not animated yet.
+- No Lenis so far.
+
 ## 8. Sound
 
 Left out of the first release. It is central to the reference's personality but not to this idea, and it needs original or licensed recordings. If wanted later: marker and pen sounds only, off by default, a toggle in the header.
