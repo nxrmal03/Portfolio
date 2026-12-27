@@ -13,7 +13,6 @@ import { about } from '../../content/site';
 <style>
 	.about {
 		display: flex;
-		min-height: max(100svh, 620px);
 		padding-block: clamp(96px, 14vw, 200px) var(--s7);
 	}
 	/* Set large: the first paragraph from the second column, the second set in to meet the source column. */
@@ -31,6 +30,11 @@ import { about } from '../../content/site';
 		font-size: var(--t-intro);
 		letter-spacing: 0;
 		line-height: 1.55;
+	}
+	@media (min-width: 1024px) {
+		.about {
+			min-height: max(100svh, 620px);
+		}
 	}
 	@media (max-width: 1023px) {
 		p,

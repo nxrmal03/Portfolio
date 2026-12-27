@@ -32,7 +32,6 @@ import { identity } from '../../content/site';
 <style>
 	.connect {
 		display: flex;
-		min-height: max(100svh, 620px);
 		padding-block: clamp(120px, 23svh, 260px) var(--s4);
 		overflow: clip;
 	}
@@ -45,6 +44,7 @@ import { identity } from '../../content/site';
 	.fit span {
 		display: block;
 		font-size: calc(100cqi / var(--ems, 3.92));
+		margin-left: -0.032em;
 		font-weight: 750;
 		letter-spacing: var(--tight);
 		white-space: nowrap;
@@ -54,7 +54,6 @@ import { identity } from '../../content/site';
 		grid-row: 3;
 		align-self: center;
 		position: relative;
-		padding-left: 4px;
 		margin-top: var(--s6);
 		min-width: 0;
 	}
@@ -76,7 +75,7 @@ import { identity } from '../../content/site';
 		position: absolute;
 		left: calc(-0.6 * var(--margin));
 		bottom: 0;
-		width: calc(0.6 * var(--margin) + 4px);
+		width: calc(0.6 * var(--margin));
 		height: 150svh;
 		border-left: var(--line) solid var(--thread);
 		border-bottom: var(--line) solid var(--thread);
@@ -112,10 +111,23 @@ import { identity } from '../../content/site';
 		justify-content: space-between;
 		gap: var(--s2);
 		margin-top: var(--s7);
-		padding-left: 4px;
 		font-size: 1rem;
 	}
+	@media (min-width: 1024px) {
+		.connect {
+			min-height: max(100svh, 620px);
+		}
+	}
 	@media (max-width: 1023px) {
+		.connect {
+			padding-top: var(--s7);
+		}
+		.grid {
+			grid-template-rows: none;
+		}
+		.email {
+			margin-top: 64px;
+		}
 		.email,
 		.social {
 			grid-column: 1 / -1;
@@ -125,7 +137,7 @@ import { identity } from '../../content/site';
 			align-self: end;
 			transform: translateY(100%);
 			margin: 0;
-			padding: var(--s3) 0 0 4px;
+			padding: var(--s3) 0 0;
 		}
 		.colophon {
 			margin-top: calc(var(--s7) + var(--s5));

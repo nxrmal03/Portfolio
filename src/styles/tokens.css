@@ -7,6 +7,16 @@
 	--orange: #f19759;
 	--sand: #f6d9a8;
 	--ember: #b3541e;
+	--ember-glow: #f6b070;
+	--ember-deep: #4a2419;
+	--night-top: #0a0c12;
+	--night-mid: #0b1b39;
+	--night-low: #0b4076;
+	--glow-blue: #2c80bc;
+	--glow-sky: #7fb0d3;
+	--index-field: #0d1018;
+	--dawn-cream: #f4ebdd;
+	--dawn-deep: #d9702c;
 
 	--margin: clamp(20px, 3.9vw, 72px);
 	--gap: clamp(12px, 1.7vw, 28px);

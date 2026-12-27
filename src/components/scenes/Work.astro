@@ -36,6 +36,7 @@ import { roles } from '../../content/site';
 	}
 	h3 {
 		grid-column: 1 / -1;
+		text-indent: -0.05em;
 		font-size: var(--t-company);
 		letter-spacing: var(--tight);
 	}
@@ -44,7 +45,6 @@ import { roles } from '../../content/site';
 	}
 	.facts {
 		grid-column: 1 / 4;
-		padding-left: 4px;
 	}
 	.hashedin :global(.bullets) {
 		grid-column: 5 / -1;
@@ -60,7 +60,6 @@ import { roles } from '../../content/site';
 	}
 	.vectra .facts {
 		grid-column: 5 / 7;
-		padding-left: 0;
 	}
 	.vectra :global(.bullets) {
 		grid-column: 7 / 12;
@@ -71,7 +70,6 @@ import { roles } from '../../content/site';
 		.work .role .facts,
 		.work .role :global(ul.bullets) {
 			grid-column: 1 / -1;
-			padding-left: 0;
 		}
 		.role {
 			row-gap: var(--s3);

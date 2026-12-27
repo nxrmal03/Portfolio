@@ -69,6 +69,10 @@ svg {
 [id] {
 	scroll-margin-top: var(--s5);
 }
+/* A followed claim lands with its supporting line mid-screen. */
+.lines > li[id] {
+	scroll-margin-top: 45svh;
+}
 
 .sr-only {
 	position: absolute;
@@ -113,8 +117,8 @@ svg {
 }
 .night {
 	background:
-		radial-gradient(66% 40% at 30.5% 110%, #7fb0d3 0, #2c80bc 26%, rgb(11 99 164 / 0.75) 52%, transparent 100%),
-		linear-gradient(#0a0c12, #0b1b39 38%, #0b2b5c 72%, #0b4076);
+		radial-gradient(66% 40% at 30.5% 110%, var(--glow-sky) 0, var(--glow-blue) 26%, rgb(11 99 164 / 0.75) 52%, transparent 100%),
+		linear-gradient(var(--night-top), var(--night-mid) 38%, var(--midnight) 72%, var(--night-low));
 	background-color: var(--midnight);
 }
 .day {
@@ -123,40 +127,39 @@ svg {
 	--thread: var(--cobalt);
 	--mark-text: inherit;
 	--focus: var(--cobalt);
-	background: linear-gradient(#f4f1ee, #e6e0dd);
+	background: linear-gradient(var(--off), var(--paper));
 	background-color: var(--paper);
 }
 .ember {
 	--muted: #ddd3ce;
 	background: radial-gradient(
 			50% 70% at 86% 60%,
-			#f6b070 0,
-			#f19759 16%,
-			#b3541e 42%,
-			#4a2419 68%,
+			var(--ember-glow) 0,
+			var(--orange) 16%,
+			var(--ember) 42%,
+			var(--ember-deep) 68%,
 			transparent 100%
 		)
 		var(--ink);
 }
 .calc {
-	background: linear-gradient(#0a0c12, #0b1b39 60%, #0b2b5c);
+	background: linear-gradient(var(--night-top), var(--night-mid) 60%, var(--midnight));
 	background-color: var(--midnight);
 }
 .speech {
-	background: radial-gradient(40% 45% at 62% 80%, rgb(11 99 164 / 0.85) 0, rgb(11 43 92 / 0.6) 50%, transparent 100%)
-		var(--ink);
+	background: var(--ink);
 }
 .index {
 	background:
-		radial-gradient(60% 60% at 8% 96%, #0b63a4 0, #0b2b5c 45%, transparent 100%),
-		#0d1018;
+		radial-gradient(60% 60% at 8% 96%, var(--cobalt) 0, var(--midnight) 45%, transparent 100%),
+		var(--index-field);
 }
 .dawn {
 	--text: var(--ink);
 	--muted: var(--ink);
 	--thread: var(--cobalt);
 	--focus: var(--ink);
-	background: radial-gradient(115% 120% at 8% 84%, #f4ebdd 0, #f6d9a8 20%, #f19759 58%, #d9702c 100%);
+	background: radial-gradient(115% 120% at 8% 84%, var(--dawn-cream) 0, var(--sand) 20%, var(--orange) 58%, var(--dawn-deep) 100%);
 	background-color: var(--orange);
 }
 
@@ -175,6 +178,10 @@ svg {
 }
 .grid > * {
 	grid-column: 1 / -1;
+}
+/* From the grid's right padding to the edge of the screen. */
+.grid {
+	--bleed: calc(var(--margin) + max(0px, (100vw - var(--measure) - 2 * var(--margin)) / 2));
 }
 
 .meta {

@@ -24,17 +24,17 @@ const paid = range.map((m) => `${x(m).toFixed(1)},${y(monthly * m).toFixed(1)}`)
 		<svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" aria-hidden="true">
 			<defs>
 				<linearGradient id="returns-fill">
-					<stop stop-color="#B3541E"></stop>
-					<stop offset="1" stop-color="#F6B070"></stop>
+					<stop style="stop-color: var(--ember)"></stop>
+					<stop offset="1" style="stop-color: var(--ember-glow)"></stop>
 				</linearGradient>
 				<linearGradient id="invested-fill" x1="0" x2="0" y1="0" y2="1">
-					<stop offset=".45" stop-color="#0B63A4"></stop>
-					<stop offset="1" stop-color="#0B2B5C"></stop>
+					<stop offset=".45" style="stop-color: var(--cobalt)"></stop>
+					<stop offset="1" style="stop-color: var(--midnight)"></stop>
 				</linearGradient>
 			</defs>
 			<polygon points={`0,${H} ${value} ${W},${H}`} fill="url(#returns-fill)"></polygon>
 			<polygon points={`0,${H} ${paid} ${W},${H}`} fill="url(#invested-fill)"></polygon>
-			<polyline points={value} fill="none" stroke="#F6D9A8" stroke-width="1.5" vector-effect="non-scaling-stroke"
+			<polyline points={value} fill="none" style="stroke: var(--sand)" stroke-width="1.5" vector-effect="non-scaling-stroke"
 			></polyline>
 		</svg>
 		<dl>
@@ -58,7 +58,6 @@ const paid = range.map((m) => `${x(m).toFixed(1)},${y(monthly * m).toFixed(1)}`)
 		position: absolute;
 		left: var(--margin);
 		top: 26%;
-		padding-left: 4px;
 		font-size: clamp(1.0625rem, 1.5vw, 1.3125rem);
 	}
 	.terms .caption {
@@ -116,7 +115,7 @@ const paid = range.map((m) => `${x(m).toFixed(1)},${y(monthly * m).toFixed(1)}`)
 			color: var(--sand);
 		}
 		.chart {
-			margin-top: var(--s7);
+			margin-top: 112px;
 		}
 	}
 	@media (max-width: 1023px) {

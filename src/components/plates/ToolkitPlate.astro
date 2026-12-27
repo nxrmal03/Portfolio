@@ -1,49 +1,110 @@
 ---
-// One control at large scale, with the three tokens that shape it.
-const tokens = [
-	{ name: 'Spacing', value: '24px / 40px' },
-	{ name: 'Size', value: '40px' },
-	{ name: 'Colour', value: '#0B63A4' },
-];
+// One button drawn large, with its padding measured. Real values: 24px by 40px.
 ---
 
 <figure>
-	<div class="stage" role="img" aria-label="One button drawn large, built from a spacing, a size and a colour token.">
-		<span class="control">Button</span>
+	<div
+		class="control"
+		role="img"
+		aria-label="A large cobalt button with its padding measured: 24px above and below the word, 40px at its side."
+	>
+		<span class="word">Button</span>
+		<i class="edge top"></i>
+		<i class="edge bottom"></i>
+		<i class="edge side"></i>
+		<span class="size block">24px</span>
+		<span class="size inline">40px</span>
 	</div>
-	<dl>
-		{
-			tokens.map((token) => (
-				<div>
-					<dt>{token.name}</dt>
-					<dd>{token.value}</dd>
-				</div>
-			))
-		}
-	</dl>
-	<figcaption class="caption">Drawn for this page</figcaption>
+	<figcaption class="caption">
+		Colour #0B63A4. Padding drawn at <span class="large">3×</span><span class="small">1.5×</span>. Drawn for this page
+	</figcaption>
 </figure>
 
 <style>
-	.stage {
-		padding-block: var(--s4);
-	}
 	.control {
-		display: inline-block;
-		padding: 24px 40px;
+		--scale: 3;
+		--h: max(280px, 38svh);
+		--y: calc(24px * var(--scale));
+		--x: calc(40px * var(--scale));
+		--out: 16px;
+		position: relative;
+		display: flex;
+		align-items: center;
+		height: var(--h);
+		padding-left: var(--x);
 		background: var(--cobalt);
 		color: var(--off);
-		font-size: clamp(2.5rem, 6vw, 5rem);
-		font-weight: 600;
-		line-height: 1.1;
 	}
-	dl {
-		display: flex;
-		flex-wrap: wrap;
-		gap: var(--s3) var(--s5);
-		font-size: 1rem;
+	.word {
+		font-size: min(calc(var(--h) * 0.6), 17vw);
+		font-weight: 750;
+		letter-spacing: var(--tight);
+		line-height: 1;
+		white-space: nowrap;
 	}
-	dt {
-		color: var(--muted);
+	/* Each guide runs slightly past the button, dark outside it and light on it. */
+	.edge {
+		position: absolute;
+		pointer-events: none;
+	}
+	.top,
+	.bottom {
+		left: calc(-1 * var(--out));
+		right: 0;
+		height: var(--line);
+		background: linear-gradient(90deg, var(--ink) var(--out), rgb(244 241 238 / 0.7) var(--out));
+	}
+	.top {
+		top: var(--y);
+	}
+	.bottom {
+		bottom: var(--y);
+	}
+	.side {
+		left: var(--x);
+		top: calc(-1 * var(--out));
+		bottom: calc(-1 * var(--out));
+		width: var(--line);
+		background: linear-gradient(
+			var(--ink) var(--out),
+			rgb(244 241 238 / 0.7) var(--out) calc(100% - var(--out)),
+			var(--ink) calc(100% - var(--out))
+		);
+	}
+	.size {
+		position: absolute;
+		font-size: 0.875rem;
+		line-height: 1;
+	}
+	.block {
+		left: calc(var(--x) + 12px);
+		top: calc(var(--y) / 2 - 0.5em);
+	}
+	.inline {
+		left: 0;
+		width: var(--x);
+		text-align: center;
+		bottom: calc(var(--y) / 2 - 0.5em);
+	}
+	figcaption {
+		margin-top: calc(var(--s3) + 8px);
+	}
+	.small {
+		display: none;
+	}
+	@media (max-width: 1023px) {
+		.control {
+			--scale: 1.5;
+			--h: 200px;
+		}
+		.word {
+			font-size: min(120px, 21vw);
+		}
+		.large {
+			display: none;
+		}
+		.small {
+			display: inline;
+		}
 	}
 </style>

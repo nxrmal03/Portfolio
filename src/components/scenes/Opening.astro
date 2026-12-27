@@ -30,7 +30,6 @@ import { identity, intro } from '../../content/site';
 	.greeting {
 		grid-column: 1 / -1;
 		grid-row: 1;
-		padding-left: 4px;
 		font-size: clamp(1.875rem, 3.05vw, 2.75rem);
 		line-height: 1.2;
 	}
@@ -48,7 +47,7 @@ import { identity, intro } from '../../content/site';
 		letter-spacing: var(--tight);
 		line-height: 1;
 		white-space: nowrap;
-		margin-left: -0.012em;
+		margin-left: -0.066em;
 	}
 	.intro {
 		grid-column: 5 / -1;
@@ -61,10 +60,15 @@ import { identity, intro } from '../../content/site';
 	.note {
 		grid-column: 1 / 4;
 		grid-row: 3;
-		padding: 4px 0 0 4px;
+		padding-top: 4px;
 	}
 	.note p + p {
 		margin-top: var(--s2);
+	}
+	@media (min-width: 768px) and (max-width: 1023px) {
+		.opening {
+			min-height: 0;
+		}
 	}
 	@media (max-width: 1023px) {
 		.intro {
