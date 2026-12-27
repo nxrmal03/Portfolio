@@ -1,0 +1,10 @@
+---
+import Claim from './Claim.astro';
+import type { Rich } from '../content/site';
+
+interface Props {
+	parts: Rich;
+}
+---
+
+{Astro.props.parts.map((part) => (typeof part === 'string' ? part : <Claim id={part.claim} />))}

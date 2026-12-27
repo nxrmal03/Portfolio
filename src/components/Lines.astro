@@ -1,0 +1,25 @@
+---
+import { splitAt, type Line } from '../content/site';
+
+interface Props {
+	lines: Line[];
+	class?: string;
+}
+const { lines, class: className } = Astro.props;
+---
+
+<ul class:list={['lines', className]} role="list">
+	{
+		lines.map((line) => {
+			if (!line.mark) return <li id={line.id}>{line.text}</li>;
+			const [before, mark, after] = splitAt(line.text, line.mark);
+			return (
+				<li id={line.id}>
+					{before}
+					<span class="mk">{mark}</span>
+					{after}
+				</li>
+			);
+		})
+	}
+</ul>

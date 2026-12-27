@@ -1,0 +1,45 @@
+---
+import Rich from '../Rich.astro';
+import { about } from '../../content/site';
+---
+
+<section class="scene day about" id="about" aria-labelledby="about-title">
+	<div class="grid">
+		<h2 class="sr-only" id="about-title">About</h2>
+		{about.map((parts) => <p><Rich parts={parts} /></p>)}
+	</div>
+</section>
+
+<style>
+	.about {
+		display: flex;
+		padding-block: clamp(96px, 14vw, 200px) var(--s7);
+	}
+	/* Set large: the first paragraph from the second column, the second set in to meet the source column. */
+	p {
+		grid-column: 1 / 12;
+		font-size: clamp(1.5rem, 3.05vw, 2.75rem);
+		font-weight: 350;
+		letter-spacing: -0.02em;
+		line-height: 1.38;
+		text-wrap: pretty;
+	}
+	p + p {
+		grid-column: 5 / -1;
+		margin-top: var(--s6);
+		font-size: var(--t-intro);
+		letter-spacing: 0;
+		line-height: 1.55;
+	}
+	@media (min-width: 1024px) {
+		.about {
+			min-height: max(100svh, 620px);
+		}
+	}
+	@media (max-width: 1023px) {
+		p,
+		p + p {
+			grid-column: 1 / -1;
+		}
+	}
+</style>

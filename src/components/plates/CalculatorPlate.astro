@@ -1,0 +1,128 @@
+---
+import { rupees, sip } from '../../lib/returns';
+
+const monthly = 10_000;
+const rate = 0.12;
+const months = 120;
+const end = sip(monthly, rate, months);
+
+const W = 1440;
+const H = 520;
+const x = (m: number) => (m / months) * W;
+const y = (n: number) => H - 60 - (n / end.value) * 400;
+const range = Array.from({ length: months + 1 }, (_, m) => m);
+const value = range.map((m) => `${x(m).toFixed(1)},${y(sip(monthly, rate, m).value).toFixed(1)}`).join(' ');
+const paid = range.map((m) => `${x(m).toFixed(1)},${y(monthly * m).toFixed(1)}`).join(' ');
+---
+
+<figure>
+	<div class="terms">
+		<p>{rupees(monthly)} a month<br />{rate * 100}% a year<br />{months / 12} years</p>
+		<p class="caption">Drawn for this page</p>
+	</div>
+	<div class="chart">
+		<svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" aria-hidden="true">
+			<defs>
+				<linearGradient id="returns-fill">
+					<stop style="stop-color: var(--ember)"></stop>
+					<stop offset="1" style="stop-color: var(--ember-glow)"></stop>
+				</linearGradient>
+				<linearGradient id="invested-fill" x1="0" x2="0" y1="0" y2="1">
+					<stop offset=".45" style="stop-color: var(--cobalt)"></stop>
+					<stop offset="1" style="stop-color: var(--midnight)"></stop>
+				</linearGradient>
+			</defs>
+			<polygon points={`0,${H} ${value} ${W},${H}`} fill="url(#returns-fill)"></polygon>
+			<polygon points={`0,${H} ${paid} ${W},${H}`} fill="url(#invested-fill)"></polygon>
+			<polyline points={value} fill="none" style="stroke: var(--sand)" stroke-width="1.5" vector-effect="non-scaling-stroke"
+			></polyline>
+		</svg>
+		<dl>
+			<div class="returns">
+				<dt>Returns</dt>
+				<dd>{rupees(end.returns)}</dd>
+			</div>
+			<div class="invested">
+				<dt>Invested</dt>
+				<dd>{rupees(end.invested)}</dd>
+			</div>
+		</dl>
+	</div>
+</figure>
+
+<style>
+	figure {
+		position: relative;
+	}
+	.terms {
+		position: absolute;
+		left: var(--margin);
+		top: 26%;
+		font-size: clamp(1.0625rem, 1.5vw, 1.3125rem);
+	}
+	.terms .caption {
+		margin-top: var(--s2);
+	}
+	.chart {
+		position: relative;
+		aspect-ratio: 1440 / 520;
+		min-height: 320px;
+		width: 100%;
+	}
+	svg {
+		width: 100%;
+		height: 100%;
+	}
+	/* Positions follow the chart's own coordinates, so each figure sits on its area. */
+	dl > div {
+		position: absolute;
+		right: var(--margin);
+		display: flex;
+		flex-direction: column-reverse;
+		text-align: right;
+		font-size: 1rem;
+	}
+	dd {
+		font-size: clamp(1.75rem, 3.5vw, 3.125rem);
+		font-weight: 300;
+		letter-spacing: var(--tight);
+		line-height: 1.1;
+	}
+	.returns {
+		top: 33%;
+		color: var(--ink);
+	}
+	.invested {
+		top: 74%;
+		color: var(--off);
+	}
+	/* Narrow screens: the figures sit above the chart, clear of the curve. */
+	@media (max-width: 767px) {
+		dl {
+			position: absolute;
+			bottom: 100%;
+			width: 100%;
+			display: flex;
+			justify-content: space-between;
+			gap: var(--s3);
+			padding: 0 var(--margin) var(--s2);
+		}
+		dl > div {
+			position: static;
+			text-align: left;
+		}
+		.returns {
+			color: var(--sand);
+		}
+		.chart {
+			margin-top: 112px;
+		}
+	}
+	@media (max-width: 1023px) {
+		.terms {
+			position: static;
+			padding-left: var(--margin);
+			margin-bottom: var(--s4);
+		}
+	}
+</style>

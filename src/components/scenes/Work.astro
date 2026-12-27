@@ -1,0 +1,78 @@
+---
+import Lines from '../Lines.astro';
+import { roles } from '../../content/site';
+---
+
+<section class="scene day work" id="work" aria-labelledby="work-title">
+	<div class="grid">
+		<h2 class="sr-only" id="work-title">Work</h2>
+		{
+			roles.map((role) => (
+				<article class:list={['role', role.id]} id={role.id} aria-labelledby={`${role.id}-title`}>
+					<h3 id={`${role.id}-title`}>
+						<b>{role.display.bold}</b> {role.display.light}
+					</h3>
+					<div class="facts meta">
+						<p>{role.title}</p>
+						<p>{role.dates}</p>
+						<p>{role.place}</p>
+					</div>
+					<Lines class="bullets" lines={role.bullets} />
+				</article>
+			))
+		}
+	</div>
+</section>
+
+<style>
+	.work {
+		padding-block: clamp(96px, 14vw, 200px) var(--s7);
+	}
+	.grid > .role {
+		display: grid;
+		grid-template-columns: subgrid;
+		row-gap: var(--s5);
+		align-content: start;
+	}
+	h3 {
+		grid-column: 1 / -1;
+		text-indent: -0.05em;
+		font-size: var(--t-company);
+		letter-spacing: var(--tight);
+	}
+	b {
+		font-weight: 750;
+	}
+	.facts {
+		grid-column: 1 / 4;
+	}
+	.hashedin :global(.bullets) {
+		grid-column: 5 / -1;
+		max-width: 50rem;
+		font-size: clamp(1.0625rem, 1.55vw, 1.4rem);
+	}
+	.vectra {
+		margin-top: var(--s7);
+	}
+	.vectra h3 {
+		grid-column: 5 / -1;
+		font-size: var(--t-company-small);
+	}
+	.vectra .facts {
+		grid-column: 5 / 7;
+	}
+	.vectra :global(.bullets) {
+		grid-column: 7 / 12;
+		font-size: 1.0625rem;
+	}
+	@media (max-width: 1023px) {
+		.work .role h3,
+		.work .role .facts,
+		.work .role :global(ul.bullets) {
+			grid-column: 1 / -1;
+		}
+		.role {
+			row-gap: var(--s3);
+		}
+	}
+</style>

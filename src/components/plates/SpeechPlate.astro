@@ -1,0 +1,48 @@
+---
+// A waveform that resolves into timed keyframe marks. Signs are deliberately not drawn.
+const COUNT = 96;
+const HEAD = 56;
+const head = `${((HEAD * 12 + 1) / (COUNT * 12)) * 100}%`;
+const bars = Array.from({ length: COUNT }, (_, i) => {
+	const wave = Math.abs(Math.sin(i * 0.47) * Math.sin(i * 0.13 + 1)) * 150 + 14;
+	const keyframe = i < HEAD && i % 7 === 3;
+	return { x: i * 12 + 4, h: i >= HEAD ? wave : keyframe ? 120 : 6, keyframe };
+});
+---
+
+<figure>
+	<div class="wave" style={`--head:${head}`}>
+	<svg viewBox="0 0 1152 220" role="img" aria-label="A sound waveform turning into timed keyframe marks behind a playhead.">
+		{
+			bars.map((bar) => (
+				<rect x={bar.x} y={110 - bar.h / 2} width="4" height={bar.h} fill={bar.keyframe ? 'var(--orange)' : 'var(--muted)'} />
+			))
+		}
+		<rect x={HEAD * 12} y="0" width="2" height="220" fill="var(--sand)"></rect>
+	</svg>
+	</div>
+	<figcaption class="caption">Drawn for this page</figcaption>
+</figure>
+
+<style>
+	/* A round light on the playhead, never wider than the plate. */
+	.wave {
+		position: relative;
+	}
+	.wave::before {
+		content: '';
+		position: absolute;
+		z-index: -1;
+		left: var(--head);
+		top: 50%;
+		translate: -50% -50%;
+		width: min(83%, 34rem);
+		aspect-ratio: 1;
+		background: radial-gradient(closest-side, rgb(11 99 164 / 0.85), rgb(11 43 92 / 0.6) 50%, transparent);
+		pointer-events: none;
+	}
+	svg {
+		width: 100%;
+		height: auto;
+	}
+</style>

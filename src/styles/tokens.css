@@ -1,0 +1,54 @@
+:root {
+	--ink: #14151b;
+	--off: #f4f1ee;
+	--paper: #e6e0dd;
+	--midnight: #0b2b5c;
+	--cobalt: #0b63a4;
+	--orange: #f19759;
+	--sand: #f6d9a8;
+	--ember: #b3541e;
+	--ember-glow: #f6b070;
+	--ember-deep: #4a2419;
+	--night-top: #0a0c12;
+	--night-mid: #0b1b39;
+	--night-low: #0b4076;
+	--glow-blue: #2c80bc;
+	--glow-sky: #7fb0d3;
+	--index-field: #0d1018;
+	--dawn-cream: #f4ebdd;
+	--dawn-deep: #d9702c;
+
+	--margin: clamp(20px, 3.9vw, 72px);
+	--gap: clamp(12px, 1.7vw, 28px);
+	--measure: 1680px;
+
+	--s1: 8px;
+	--s2: 16px;
+	--s3: 24px;
+	--s4: clamp(28px, 2.8vw, 40px);
+	--s5: clamp(40px, 4.4vw, 64px);
+	--s6: clamp(56px, 7.2vw, 104px);
+	--s7: clamp(80px, 11.6vw, 168px);
+
+	--font: 'Mona Sans', 'Mona Fallback', sans-serif;
+	--t-body: clamp(1.0625rem, 1.3vw, 1.2rem);
+	--t-meta: 1rem;
+	--t-intro: clamp(1.3rem, 2vw, 1.8rem);
+	--t-rail: clamp(1.25rem, 1.6vw, 1.4375rem);
+	--t-project: clamp(3rem, 10.4vw, 9.4rem);
+	--t-project-long: clamp(2.25rem, 6.95vw, 6.3rem);
+	--t-company: clamp(2.5rem, 7.8vw, 7rem);
+	--t-company-small: clamp(1.75rem, 3.6vw, 3.25rem);
+	--t-source: clamp(1.5rem, 2.9vw, 2.6rem);
+	--t-entry: clamp(min(1.9rem, 7.4vw), 3.05vw, 2.75rem);
+	--tight: -0.045em;
+
+	--underline: 2px;
+	--line: 1.5px;
+
+	--z-field: 0;
+	--z-thread: 1;
+	--z-content: 2;
+	--z-header: 10;
+	--z-menu: 20;
+}

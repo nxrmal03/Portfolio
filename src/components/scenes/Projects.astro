@@ -1,0 +1,9 @@
+---
+import Project from './Project.astro';
+import { projects } from '../../content/site';
+---
+
+<div id="projects">
+	<h2 class="sr-only">Projects</h2>
+	{projects.map((project) => <Project project={project} />)}
+</div>
