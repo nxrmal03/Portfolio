@@ -38,7 +38,8 @@
 	.word {
 		font-size: min(calc(var(--h) * 0.6), 17vw);
 		font-weight: 750;
-		letter-spacing: var(--tight);
+		/* Looser than other display words, so the two t's stay apart. */
+		letter-spacing: -0.015em;
 		line-height: 1;
 		white-space: nowrap;
 	}

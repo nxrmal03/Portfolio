@@ -33,7 +33,7 @@ import { identity, intro } from '../../content/site';
 		font-size: clamp(1.875rem, 3.05vw, 2.75rem);
 		line-height: 1.2;
 	}
-	/* The name fills the content width: 3.22 is its advance width in ems. */
+	/* The name fills the content width: 3.022 ems is the width of its letterforms. */
 	.fit {
 		grid-column: 1 / -1;
 		grid-row: 2;
@@ -42,7 +42,7 @@ import { identity, intro } from '../../content/site';
 	}
 	.fit > span {
 		display: block;
-		font-size: calc(100cqi / var(--ems, 3.11));
+		font-size: calc(100cqi / var(--ems, 3.022));
 		font-weight: 750;
 		letter-spacing: var(--tight);
 		line-height: 1;
